@@ -1,5 +1,8 @@
 function switch_wall --argument-names input_path
-    set -l WALLPAPER_DIR "$HOME/.config/assets/media"
+    set -l root $WALLPAPER_DIR
+    if test -z "$root"
+        set root "$HOME/.config/assets/media"
+    end
 
     set -l p $input_path
     if string match -q '~*' -- $p
@@ -7,8 +10,8 @@ function switch_wall --argument-names input_path
     end
 
     if not string match -q '/*' -- $p
-        if test -f "$WALLPAPER_DIR/$p"
-            set p "$WALLPAPER_DIR/$p"
+        if test -f "$root/$p"
+            set p "$root/$p"
         else if test -f "$p"
             set p (realpath "$p")
         end
@@ -20,6 +23,9 @@ function switch_wall --argument-names input_path
     end
 
     set -l abs (realpath "$p")
-    swww img "$abs"
+    if pgrep -x noctalia >/dev/null
+        noctalia msg wallpaper-set "$abs"
+    end
+    wallpaper_init "$abs"
     notify-send "Wallpaper switched" "$abs"
 end

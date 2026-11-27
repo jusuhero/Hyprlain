@@ -2,8 +2,24 @@ local browser = "firefox"
 local browser_secondary = "chromium"
 local mainMod = "SUPER"
 
-local ws_home = "name:\u{e617} HOME"
-local ws_code = "name:\u{eac4} CODE"
+-- Numbered IDs. `name:` workspaces are a separate set, so startup (workspace 1)
+-- and MOD+1 used to land in different places.
+hl.workspace_rule({
+    workspace    = "1",
+    default_name = "\u{f015} Home",
+    persistent   = true,
+    default      = true,
+})
+hl.workspace_rule({
+    workspace    = "2",
+    default_name = "\u{f121} Code",
+    persistent   = true,
+})
+hl.workspace_rule({
+    workspace    = "3",
+    default_name = "\u{f269} browser",
+    persistent   = true,
+})
 
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("fish -c 'volctrl up'"))
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("fish -c 'volctrl down'"))
@@ -26,12 +42,12 @@ hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("fish -c screenshot_to_file")
 hl.bind(mainMod .. " + P",          hl.dsp.exec_cmd("fish -c screenshot_selection"))
 
 hl.bind("CTRL + ALT + RETURN", hl.dsp.exec_cmd("kitty --start-as=fullscreen -o 'font_size=25' --title kitty_big"))
-hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("kitty --single-instance --title kitty_tiled"))
+hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd("kitty --instance-group tiled --single-instance --title kitty_tiled"))
 hl.bind("CTRL + ALT + T",      hl.dsp.exec_cmd("kitty --single-instance --title kitty_float"))
-hl.bind(mainMod .. " + T",      hl.dsp.exec_cmd("kitty --single-instance --title kitty_scratch"))
+hl.bind(mainMod .. " + T",      hl.dsp.exec_cmd("kitty --instance-group scratch --single-instance -o font_size=9 --title kitty_scratch"))
 
-hl.bind(mainMod .. " + H",          hl.dsp.exec_cmd("fish -c 'toggle-waybar'"))
-hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("fish -c 'toggle-waybar'"))
+hl.bind(mainMod .. " + H",          hl.dsp.exec_cmd("fish -c 'toggle-waybar top'"))
+hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("fish -c 'toggle-waybar bottom'"))
 
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
@@ -43,8 +59,8 @@ hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.exec_cmd(
 ))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.config/rofi/wallpaper/wallpaper.sh"))
 
-hl.bind(mainMod .. " + B",         hl.dsp.exec_cmd(browser))
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(browser_secondary))
+hl.bind(mainMod .. " + B",         hl.dsp.exec_cmd(browser, { workspace = "3" }))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(browser_secondary, { workspace = "3" }))
 hl.bind(mainMod .. " + R",         hl.dsp.exec_cmd('kitty -e ranger --cmd "set show_hidden true"'))
 hl.bind(mainMod .. " + D",         hl.dsp.exec_cmd("vesktop"))
 hl.bind(mainMod .. " + E",         hl.dsp.exec_cmd("thunar"))
@@ -78,8 +94,8 @@ hl.bind(mainMod .. " + g",         hl.dsp.group.toggle())
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.window.move({ into_or_create_group = "right" }))
 hl.bind(mainMod .. " + tab",       hl.dsp.group.next())
 
-hl.bind(mainMod .. " + 1", hl.dsp.focus({ workspace = ws_home }))
-hl.bind(mainMod .. " + 2", hl.dsp.focus({ workspace = ws_code }))
+hl.bind(mainMod .. " + 1", hl.dsp.focus({ workspace = 1 }))
+hl.bind(mainMod .. " + 2", hl.dsp.focus({ workspace = 2 }))
 hl.bind(mainMod .. " + 3", hl.dsp.focus({ workspace = 3 }))
 hl.bind(mainMod .. " + 4", hl.dsp.focus({ workspace = 4 }))
 hl.bind(mainMod .. " + 5", hl.dsp.focus({ workspace = 5 }))
@@ -89,8 +105,8 @@ hl.bind(mainMod .. " + 8", hl.dsp.focus({ workspace = 8 }))
 hl.bind(mainMod .. " + 9", hl.dsp.focus({ workspace = 9 }))
 hl.bind(mainMod .. " + 0", hl.dsp.focus({ workspace = 10 }))
 
-hl.bind("ALT + 1", hl.dsp.window.move({ workspace = ws_home }))
-hl.bind("ALT + 2", hl.dsp.window.move({ workspace = ws_code }))
+hl.bind("ALT + 1", hl.dsp.window.move({ workspace = 1 }))
+hl.bind("ALT + 2", hl.dsp.window.move({ workspace = 2 }))
 hl.bind("ALT + 3", hl.dsp.window.move({ workspace = 3 }))
 hl.bind("ALT + 4", hl.dsp.window.move({ workspace = 4 }))
 hl.bind("ALT + 5", hl.dsp.window.move({ workspace = 5 }))

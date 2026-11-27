@@ -1,0 +1,6 @@
+[13:48:18 2026-09-10] FETCHING Version 2.45.0
+[13:48:20 2026-09-10] DOWNLOADING https://github.com/spicetify/cli/releases/download/v2.45.0/spicetify-2.45.0-linux-amd64.tar.gz
+[13:48:21 2026-09-10] EXTRACTING /home/ju/.spicetify/spicetify.tar.gz
+[13:48:21 2026-09-10] SETTING EXECUTABLE PERMISSIONS TO /home/ju/.spicetify/spicetify
+[13:48:21 2026-09-10] REMOVING /home/ju/.spicetify/spicetify.tar.gz
+[13:48:21 2026-09-10] APPENDING /home/ju/.spicetify to PATH in /home/ju/.config/fish/config.fish

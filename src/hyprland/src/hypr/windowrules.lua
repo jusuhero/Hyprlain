@@ -92,6 +92,15 @@ hl.window_rule({
     opacity = "0.9",
 })
 
+-- No `silent`: a new browser window is placed on workspace 3 and focus follows.
+hl.window_rule({
+    name  = "browsers-on-browser-ws",
+    match = {
+        class = "^(?i)(firefox(-esr|-nightly)?|librewolf|firedragon|floorp|zen(-browser)?|chromium(-browser)?|google-chrome(-unstable)?|brave-browser|microsoft-edge(-stable)?|vivaldi(-stable)?|opera|qutebrowser|org\\.qutebrowser\\.qutebrowser|epiphany|falkon|waterfox|mullvad-browser|tor-browser|torbrowser)$",
+    },
+    workspace = "3",
+})
+
 hl.window_rule({
     name  = "opacity-kitty",
     match = { class = "kitty" },
@@ -120,7 +129,7 @@ hl.window_rule({
     match = { title = "^(kitty_scratch)$" },
     animation = "slide right",
     float     = true,
-    size      = { 780, 540 },
+    size      = { 780, 620 },
     center    = true,
 })
 
@@ -156,4 +165,10 @@ hl.window_rule({
     match = { float = false, workspace = "f[1]" },
     border_size = 0,
     rounding    = 0,
+})
+
+hl.layer_rule({
+    name = "waybar-above-windows",
+    match = { namespace = "waybar" },
+    order = 20,
 })

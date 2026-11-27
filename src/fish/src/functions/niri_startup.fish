@@ -1,8 +1,7 @@
 function niri_startup
     set -l CNFG $HOME/.config
-    set -l WALL "$CNFG/assets/media/anim/bg_dark_anim_0_08.gif"
 
-    swww img "$WALL" &
+    wallpaper_init
 
     wl-paste --type text --watch cliphist store &
     wl-paste --type image --watch cliphist store &

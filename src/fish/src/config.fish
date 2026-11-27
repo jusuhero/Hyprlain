@@ -19,6 +19,7 @@ alias cd='z'
 alias cdi='zi'
 alias ls='lsd'
 alias files='spf'
+alias cursor='command cursor --password-store=gnome-libsecret'
 
 set -gx EDITOR helix
 set -gx VOLUME_STEP 5

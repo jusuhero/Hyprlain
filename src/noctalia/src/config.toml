@@ -1,29 +1,50 @@
+# Noctalia v5. Hyprlain: black field, rose edge, beige type, square corners.
+# GUI edits land in ~/.local/state/noctalia/settings.toml and override this file.
+
 [theme]
 source = "custom"
 custom_palette = "Hyprlain"
 mode = "dark"
+pure_black_dark = true
 
 [wallpaper]
-enabled = false
+enabled = true
+# Same folder as the rofi picker. Set by Hyprland and niri.
+directory = "$WALLPAPER_DIR"
+fill_mode = "crop"
+fill_color = "surface"
+
+[wallpaper.default]
+path = "$HYPRLAND_DEFAULT_WALLPAPER"
 
 [shell]
 corner_radius_scale = 0.0
 button_borders = false
-input_borders = false
-popup_borders = false
+input_borders = true
+popup_borders = true
 card_borders = false
 popup_shadows = false
-settings_window_translucent = true
+settings_window_translucent = false
 font_family = "AdwaitaMono Nerd Font"
 
 [shell.panel]
-transparency_mode = "opaque"
-borders = false
+transparency_mode = "solid"
+borders = true
+border_color = "primary"
+border_width = 2.0
 shadow = false
 
 [notification]
 background_opacity = 1.0
 border = true
+border_color = "primary"
+border_width = 2
+
+[osd]
+background_opacity = 1.0
+border = true
+border_color = "primary"
+border_width = 2
 
 [bar]
 order = ["main"]
@@ -36,9 +57,12 @@ reserve_space = true
 layer = "top"
 thickness = 24
 background_opacity = 1.0
-border_width = 0.0
+color = "surface"
+border = "primary"
+border_width = 2.0
 shadow = false
 contact_shadow = false
+compositor_blur = false
 radius = 0
 radius_top_left = 0
 radius_top_right = 0
@@ -54,7 +78,6 @@ font_scale = 1.0
 font_weight = 700
 font_family = "AdwaitaMono Nerd Font"
 capsule = false
-color = "surface"
 
 start  = ["workspaces"]
 center = ["active_window"]
@@ -66,12 +89,12 @@ show_labels = true
 label_source = "id"
 focused_color = "primary"
 occupied_color = "secondary"
-empty_color = "surface_variant"
+empty_color = "surface_container"
+
+[widget.clock]
+format = "{:%H:%M}"
 
 [widget.tray]
 drawer = true
 drawer_columns = 4
 drawer_item_size = 16
-
-[widget.session]
-# Falls back to Noctalia session if wlogout is missing.

@@ -8,11 +8,9 @@ require("keybinds")
 require("windowrules")
 require("plugins")
 
-local wallpaper = require("wallpaper")
-
 hl.on("hyprland.start", function()
-    hl.exec_cmd("swww-daemon")
-    hl.exec_cmd("swww img " .. wallpaper.default)
+    -- Hyprland-owned so the daemon is not SIGHUP'd when fish -c exits.
+    hl.exec_cmd("awww-daemon --no-cache")
     hl.exec_cmd("fish -c 'hyprland_startup'")
     hl.exec_cmd("hyprctl setcursor rose-pine-hyprcursor 32")
     hl.exec_cmd('gsettings set org.gnome.desktop.interface gtk-theme "hyprlain"')

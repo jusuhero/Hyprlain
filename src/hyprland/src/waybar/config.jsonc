@@ -5,10 +5,12 @@
 	"width": 1431,
 	"spacing": 0,
 	"modules-left": [
-		"hyprland/workspaces"
+		"hyprland/workspaces",
+		"niri/workspaces"
 	],
 	"modules-center": [
-		"hyprland/window"
+		"hyprland/window",
+		"niri/window"
 	],
 	"modules-right": [
 		"pulseaudio",
@@ -33,10 +35,21 @@
 		}
 	},
 	"hyprland/workspaces": {
-		"active-only": false,
+		"active-only": true,
 		"all-outputs": true,
 		"disable-scroll": true,
 		"warp-on-scroll": false,
+		"format": "{name}",
+		"format-icons": {
+			"urgent": "",
+			"default": ""
+		}
+	},
+	"hyprland/window": {
+		"format": " {title} ",
+		"separate-outputs": true
+	},
+	"niri/workspaces": {
 		"format": "{icon}",
 		"format-icons": {
 			"1": "",
@@ -54,33 +67,23 @@
 			"default": ""
 		}
 	},
-	"hyprland/window": {
-		"format": " {title} ",
-		"separate-outputs": true
+	"niri/window": {
+		"format": " {title} "
 	},
 	"pulseaudio": {
-		"format": "{icon}",
-		"format-bluetooth": "{icon}{volume}%",
-		"format-muted": "",
+		"format": "<span foreground='#C1B48E'>{icon}</span>",
+		"format-bluetooth": "<span foreground='#C1B48E'>󰂯{icon}</span>",
+		"format-muted": "<span foreground='#968C6E'>󰝟</span>",
 		"format-icons": {
-			"alsa_output.pci-0000_00_1f.3.analog-stereo": "",
-			"alsa_output.pci-0000_00_1f.3.analog-stereo-muted": "",
-			"default": [
-				"",
-				""
-			],
-			"speaker": [
-				"",
-				""
-			],
-			"speaker-muted": "",
+			"default": ["", ""],
 			"headphone": "",
-			"hands-free": "󱡏",
-			"headset": "󰋎",
+			"hands-free": "",
+			"headset": "",
 			"phone": "",
-			"phone-muted": "",
 			"portable": "",
-			"car": ""
+			"car": "",
+			"hdmi": "",
+			"speaker": ["", ""]
 		},
 		"scroll-step": 1,
 		"on-click-right": "easyeffects",
@@ -125,10 +128,8 @@
 	},
 
 	"custom/expand": {
-		"format": " ", 
+		"format": " ",
 		"tooltip": false
-	},
-
 	},
 	"cpu": {
 		"format": "",

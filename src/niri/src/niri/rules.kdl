@@ -169,3 +169,15 @@ window-rule {
   match app-id="kitty"
   opacity 0.8
 }
+
+window-rule {
+    match title="kitty_scratch"
+    open-floating true
+    default-column-width { fixed 780; }
+    default-window-height { fixed 540; }
+}
+
+window-rule {
+    match title="kitty_tiled"
+    open-maximized true
+}

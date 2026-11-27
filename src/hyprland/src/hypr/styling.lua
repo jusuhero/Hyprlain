@@ -17,7 +17,7 @@ hl.config({
 hl.config({
     decoration = {
         rounding = 0,
-        rounding_power = 0,
+        rounding_power = 1,
         active_opacity = 1.0,
         inactive_opacity = 0.8,
         dim_inactive = true,
@@ -30,11 +30,11 @@ hl.config({
             noise = 0.5,
             contrast = 0.5,
             brightness = 1.5,
-            vibrancy = 10.0,
-            vibrancy_darkness = 10.0,
+            vibrancy = 1.0,
+            vibrancy_darkness = 1.0,
         },
         shadow = {
-            range = 150,
+            range = 100,
             render_power = 4,
             color = P.rgb("foreoctonary"),
             color_inactive = P.rgb("backprimary"),
@@ -128,7 +128,7 @@ hl.config({
         focus_on_activate = true,
         background_color = P.rgb("backprimary"),
         close_special_on_empty = false,
-        new_window_takes_over_fullscreen = 2,
+        on_focus_under_fullscreen = 2,
         middle_click_paste = false,
     },
 })

@@ -1,0 +1,160 @@
+{
+	"layer": "top",
+	"position": "bottom",
+	"height": 34,
+	"exclusive": true,
+	"passthrough": false,
+	"gtk-layer-shell": true,
+	"reload_style_on_change": true,
+	"modules-left": [
+		"custom/left1",
+		"custom/wi",
+		"custom/wifi",
+		"backlight",
+		"disk",
+		"custom/right1",
+		"custom/paddc",
+		"custom/paddl"
+	],
+	"modules-center": [
+		"custom/paddc",
+		"custom/hyprpicker",
+		"custom/ss",
+		"custom/swww",
+		"custom/notify",
+		"custom/vpntoggle"
+	],
+	"modules-right": [
+		"custom/icinga",
+		"cava"
+	],
+	"backlight": {
+		"format": "{icon} {percent}%",
+		"format-icons": ["", "", "", "", "", "", "", "", ""],
+		"tooltip": true,
+		"tooltip-format": "Brightness",
+		"on-scroll-up": "brightnessctl set 5%+",
+		"on-scroll-down": "brightnessctl set 5%-",
+		"min-length": 6,
+		"max-length": 6
+	},
+	"custom/wi": {
+		"format": "󰤥 ",
+		"tooltip": false
+	},
+	"cava": {
+		"cava_config": "$XDG_CONFIG_HOME/cava/cava.conf",
+		"framerate": 30,
+		"autosens": 1,
+		"sensitivity": 2,
+		"bars": 28,
+		"lower_cutoff_freq": 50,
+		"higher_cutoff_freq": 10000,
+		"method": "pulse",
+		"source": "auto",
+		"stereo": true,
+		"reverse": false,
+		"bar_delimiter": 0,
+		"monstercat": false,
+		"waves": false,
+		"noise_reduction": 0.77,
+		"input_delay": 2,
+		"format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
+		"actions": {
+			"on-click-right": "mode"
+		}
+	},
+	"custom/icinga": {
+		"exec": "python ~/.config/waybar/scripts/icinga-waybar.py",
+		"interval": 60,
+		"format": "{}",
+		"return-type": "json",
+		"tooltip": true
+	},
+	"disk": {
+		"interval": 1,
+		"format": "󰋊 {free} ",
+		"tooltip": true,
+		"tooltip-format": "Disk space free"
+	},
+	"custom/notify": {
+		"tooltip": true,
+		"tooltip-format": "Notifications",
+		"format": "{icon}",
+		"format-icons": {
+			"notification": "󰂚<span foreground='#CE7688'><sup></sup></span>",
+			"none": "󰂚",
+			"dnd-notification": "󰂛<span foreground='#CE7688'><sup></sup></span>",
+			"dnd-none": "󰂛",
+			"inhibited-notification": "󰂚<span foreground='#CE7688'><sup></sup></span>",
+			"inhibited-none": "󰂚",
+			"dnd-inhibited-notification": "󰂛<span foreground='#CE7688'><sup></sup></span>",
+			"dnd-inhibited-none": "󰂛"
+		},
+		"return-type": "json",
+		"exec-if": "which swaync-client",
+		"exec": "swaync-client -swb",
+		"on-click": "swaync-client -t -sw",
+		"on-click-right": "swaync-client -d -sw",
+		"escape": true
+	},
+	"custom/ss": {
+		"format": "󰹑 ",
+		"tooltip": true,
+		"tooltip-format": "Screenshot\nLeft click: Screenshot selection\nRight click: Screenshot to file",
+		"on-click": "fish -c screenshot_selection",
+		"on-click-right": "fish -c screenshot_to_file"
+	},
+	"custom/swww": {
+		"format": "󰓦 ",
+		"tooltip": true,
+		"tooltip-format": "Next Wallpaper",
+		"on-click": "fish -c 'next_wallpaper'"
+	},
+	"custom/vpntoggle": {
+		"format": " {}",
+		"exec": "fish -c 'vpnupdown status'",
+		"tooltip": true,
+		"tooltip-format": "Toggle VPN",
+		"return-type": "json",
+		"interval": 1,
+		"on-click": "fish -c 'vpnupdown toggle'"
+	},
+	"custom/hyprpicker": {
+		"format": "󰈋 ",
+		"tooltip": true,
+		"tooltip-format": "Colorpicker\nLeft click: Pick hex color\nRight click: Pick rgb color",
+		"on-click": "fish -c 'hyprpicker_hex'",
+		"on-click-right": "fish -c 'hyprpicker_rgb'"
+	},
+	"custom/wifi": {
+		"exec": "~/.config/waybar/scripts/network-status.sh",
+		"interval": 30,
+		"format": " {} ",
+		"tooltip": true,
+		"tooltip-format": "{}",
+		"on-click": "nm-connection-editor",
+		"min-length": 7,
+		"max-length": 12
+	},
+	"custom/paddl": {
+		"format": " ",
+		"tooltip": false
+	},
+	"custom/paddw": {
+		"format": " ",
+		"tooltip": false
+	},
+	"custom/paddc": {
+		"format": "     ",
+		"tooltip": false
+	},
+	"custom/left1": {
+		"format": "",
+		"tooltip": false
+	},
+	"custom/right1": {
+		"format": "",
+		"tooltip": false
+	}
+}

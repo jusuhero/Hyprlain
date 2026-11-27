@@ -1,6 +1,9 @@
 binds {
-    Mod+Return      { spawn-sh "kitty --single-instance --title kitty_tiled"; }
-    Mod+T           { spawn-sh "kitty --single-instance --title kitty_scratch";}
+    Mod+Return      { spawn-sh "kitty --instance-group tiled --single-instance --title kitty_tiled"; }
+    Mod+T           { spawn-sh "kitty --instance-group scratch --single-instance -o font_size=9 --title kitty_scratch";}
+    Mod+H           { spawn-sh "fish -c 'toggle-waybar top'"; }
+    Mod+Shift+H     { spawn-sh "fish -c 'toggle-waybar bottom'"; }
+    Mod+Shift+Q     { quit; }
     Mod+Ctrl+Return { spawn-sh "rofi -show drun -theme ~/.config/rofi/themes/Hyprlain.rasi"; }
     Mod+B           { spawn-sh "firefox"; }
     Mod+E           { spawn-sh "thunar"; }

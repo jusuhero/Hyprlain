@@ -23,14 +23,16 @@
 --     scale    = 1.2,
 -- })
 --
+-- Names for 1/2/3 live in keybinds.lua (Home, Code, browser).
+-- Bind extra per-monitor rules here by numeric id, not `name:`.
+--
 -- hl.workspace_rule({
---     workspace = "name:\u{e617} HOME",
+--     workspace = "1",
 --     monitor   = "eDP-1",
---     default   = true,
 -- })
 --
 -- hl.workspace_rule({
---     workspace   = "name:\u{eac4} CODE",
+--     workspace   = "2",
 --     monitor     = "eDP-1",
 --     decorate    = false,
 --     gaps_in     = 0,
@@ -40,7 +42,7 @@
 -- })
 --
 -- hl.workspace_rule({
---     workspace   = 3,
+--     workspace   = "3",
 --     monitor     = "eDP-1",
 --     border_size = 2,
 --     gaps_in     = 5,

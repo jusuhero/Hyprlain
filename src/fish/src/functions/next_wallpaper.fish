@@ -1,8 +1,14 @@
 function next_wallpaper
     set -l TMP /tmp/current_wall
-    set -l DIR "$HOME/.config/assets/media/anim"
+    set -l DIR $WALLPAPER_DIR
+    if test -z "$DIR"
+        set DIR "$HOME/.config/assets/media"
+    end
 
-    set -l WALLPAPERS (printf '%s\n' $DIR/*.{gif,png,jpg,jpeg,webp} | sort -V)
+    set -l WALLPAPERS (find "$DIR" -type f \
+        ! -path '*/icons/*' ! -path '*/audi/*' ! -path '*/cursor/*' \
+        \( -iname '*.gif' -o -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) \
+        | sort -V)
 
     if test (count $WALLPAPERS) -eq 0
         echo "No wallpapers in $DIR"
